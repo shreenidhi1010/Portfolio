@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shree Nidhi K S — Data Science Portfolio</title>
+<meta name="description" content="Data science portfolio of Shree Nidhi K S — pipelines from raw data to shipped insight.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F5F6F3;
+    --panel:#FFFFFF;
+    --line:#DEE3DD;
+    --ink:#182420;
+    --ink-soft:#5B6660;
+    --teal:#0F6E64;
+    --teal-deep:#0A4F48;
+    --amber:#C77D2E;
+    --amber-soft:#F2E3CE;
+    --radius:10px;
+    --maxw:860px;
+    --display: 'Space Grotesk', sans-serif;
+    --body: 'IBM Plex Sans', sans-serif;
+    --mono: 'IBM Plex Mono', monospace;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--body);
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--teal-deep);}
+  ::selection{background:var(--amber-soft);}
+
+  a:focus-visible, button:focus-visible{
+    outline:2px solid var(--teal);
+    outline-offset:3px;
+  }
+
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 28px;}
+
+  /* ---------- NAV ---------- */
+  nav.topnav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(245,246,243,0.9);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+  }
+  nav.topnav .wrap{
+    display:flex; align-items:center; justify-content:space-between;
+    padding-top:14px; padding-bottom:14px;
+  }
+  .nav-name{
+    font-family:var(--display); font-weight:600; font-size:15px;
+    letter-spacing:0.01em; color:var(--ink); text-decoration:none;
+  }
+  .nav-links{display:flex; gap:22px; list-style:none; margin:0; padding:0;}
+  .nav-links a{
+    font-family:var(--mono); font-size:12.5px; text-transform:uppercase;
+    letter-spacing:0.06em; color:var(--ink-soft); text-decoration:none;
+    padding:4px 0; border-bottom:1px solid transparent; transition:border-color .15s, color .15s;
+  }
+  .nav-links a:hover{color:var(--teal-deep); border-color:var(--teal);}
+  @media (max-width:640px){ .nav-links{gap:14px;} .nav-links a{font-size:11px;} }
+
+  /* ---------- HERO ---------- */
+  header.hero{padding:64px 0 40px; border-bottom:1px solid var(--line);}
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:var(--mono); font-size:12px; letter-spacing:0.08em;
+    text-transform:uppercase; color:var(--teal-deep);
+    background:#E6F0EE; border:1px solid #CFE3DF;
+    padding:6px 12px; border-radius:100px; margin-bottom:22px;
+  }
+  .eyebrow .dot{width:6px; height:6px; border-radius:50%; background:var(--teal); flex:none;}
+  h1.name{
+    font-family:var(--display); font-weight:700;
+    font-size:clamp(34px, 6vw, 52px); line-height:1.04; margin:0 0 14px;
+    letter-spacing:-0.01em;
+  }
+  p.tagline{
+    font-size:clamp(17px, 2.4vw, 20px); color:var(--ink); max-width:620px;
+    margin:0 0 22px; font-weight:400;
+  }
+  p.subline{
+    font-family:var(--mono); font-size:13px; color:var(--ink-soft); margin:0 0 30px;
+  }
+  .cta-row{display:flex; flex-wrap:wrap; gap:10px;}
+  .btn{
+    font-family:var(--mono); font-size:13px; text-decoration:none;
+    padding:10px 16px; border-radius:8px; border:1px solid var(--line);
+    color:var(--ink); background:var(--panel); transition:transform .15s, border-color .15s, background .15s;
+    display:inline-flex; align-items:center; gap:8px;
+  }
+  .btn:hover{transform:translateY(-1px); border-color:var(--teal);}
+  .btn.primary{background:var(--teal); border-color:var(--teal); color:#fff;}
+  .btn.primary:hover{background:var(--teal-deep); border-color:var(--teal-deep);}
+
+  /* ---------- SECTIONS ---------- */
+  section{padding:52px 0; border-bottom:1px solid var(--line);}
+  section:last-of-type{border-bottom:none;}
+  .section-head{display:flex; align-items:baseline; gap:12px; margin-bottom:22px;}
+  .section-head .idx{font-family:var(--mono); font-size:12px; color:var(--amber); letter-spacing:0.06em;}
+  h2{
+    font-family:var(--display); font-size:22px; font-weight:600; margin:0;
+    letter-spacing:-0.01em;
+  }
+
+  .reveal{opacity:0; transform:translateY(14px); transition:opacity .5s ease, transform .5s ease;}
+  .reveal.in{opacity:1; transform:none;}
+
+  /* About */
+  .about-text{max-width:620px; font-size:16px; color:#28352F;}
+  .about-text strong{color:var(--ink); font-weight:600;}
+
+  /* Skills */
+  .skill-group{margin-bottom:16px;}
+  .skill-group:last-child{margin-bottom:0;}
+  .skill-label{
+    font-family:var(--mono); font-size:11.5px; text-transform:uppercase;
+    letter-spacing:0.08em; color:var(--ink-soft); margin-bottom:10px;
+  }
+  .tag-row{display:flex; flex-wrap:wrap; gap:8px;}
+  .tag{
+    font-family:var(--mono); font-size:12.5px; color:var(--ink);
+    background:var(--panel); border:1px solid var(--line);
+    padding:6px 11px; border-radius:6px;
+  }
+  .tag.accent{border-color:#CFE3DF; background:#EEF5F3; color:var(--teal-deep);}
+
+  /* Experience */
+  .exp-card{
+    background:var(--panel); border:1px solid var(--line); border-radius:var(--radius);
+    padding:22px 24px; margin-bottom:16px;
+  }
+  .exp-card:last-child{margin-bottom:0;}
+  .exp-top{display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:6px 16px;}
+  .exp-role{font-family:var(--display); font-weight:600; font-size:16.5px;}
+  .exp-date{font-family:var(--mono); font-size:12px; color:var(--ink-soft); white-space:nowrap;}
+  .exp-org{font-size:13.5px; color:var(--ink-soft); margin:3px 0 12px; font-style:italic;}
+  ul.bullets{margin:0; padding-left:18px;}
+  ul.bullets li{margin-bottom:6px; font-size:14.5px; color:#28352F;}
+  ul.bullets li:last-child{margin-bottom:0;}
+
+  /* Projects */
+  .proj-card{
+    background:var(--panel); border:1px solid var(--line); border-radius:var(--radius);
+    padding:24px; margin-bottom:20px;
+  }
+  .proj-card:last-child{margin-bottom:0;}
+  .proj-kicker{font-family:var(--mono); font-size:11.5px; text-transform:uppercase; letter-spacing:0.06em; color:var(--amber); margin-bottom:6px;}
+  .proj-title{font-family:var(--display); font-weight:600; font-size:18px; margin:0 0 14px; line-height:1.25;}
+
+  .pipeline{
+    display:flex; align-items:stretch; gap:0; margin-bottom:16px;
+    background:#F8F9F7; border:1px solid var(--line); border-radius:8px; padding:12px;
+  }
+  .pl-node{flex:1; min-width:0; padding:0 10px;}
+  .pl-node .pl-label{font-family:var(--mono); font-size:10px; text-transform:uppercase; letter-spacing:0.06em; color:var(--ink-soft); margin-bottom:4px;}
+  .pl-node .pl-value{font-size:12.5px; color:var(--ink); line-height:1.35;}
+  .pl-arrow{flex:none; width:26px; display:flex; align-items:center; justify-content:center; color:var(--teal);}
+  .pl-arrow svg{width:16px; height:16px;}
+
+  @media (max-width:600px){
+    .pipeline{flex-direction:column; gap:10px;}
+    .pl-arrow{width:100%; height:16px; transform:rotate(90deg);}
+    .pl-node{padding:0;}
+  }
+
+  .stack-row{display:flex; flex-wrap:wrap; gap:6px; margin-top:14px;}
+  .stack-row .tag{font-size:11.5px; padding:4px 9px;}
+
+  /* Education */
+  .edu-card{margin-bottom:18px;}
+  .edu-card:last-child{margin-bottom:0;}
+  .edu-top{display:flex; flex-wrap:wrap; justify-content:space-between; gap:6px 16px; align-items:baseline;}
+  .edu-degree{font-family:var(--display); font-weight:600; font-size:15.5px;}
+  .edu-date{font-family:var(--mono); font-size:12px; color:var(--ink-soft);}
+  .edu-org{font-size:13.5px; color:var(--ink-soft); font-style:italic; margin:3px 0 6px;}
+  .edu-note{font-size:13.5px; color:#28352F;}
+
+  /* Footer / contact */
+  footer{padding:56px 0 60px;}
+  .contact-box{
+    background:var(--teal-deep); color:#fff; border-radius:14px;
+    padding:38px 32px; text-align:left;
+  }
+  .contact-box h2{color:#fff; margin-bottom:10px;}
+  .contact-box p{color:#D9EAE7; max-width:520px; margin:0 0 22px; font-size:15px;}
+  .contact-links{display:flex; flex-wrap:wrap; gap:10px;}
+  .contact-links a{
+    font-family:var(--mono); font-size:13px; color:#fff; text-decoration:none;
+    border:1px solid rgba(255,255,255,0.35); padding:9px 15px; border-radius:8px;
+    transition:background .15s, border-color .15s;
+  }
+  .contact-links a:hover{background:rgba(255,255,255,0.12); border-color:#fff;}
+  .footnote{margin-top:26px; font-family:var(--mono); font-size:11.5px; color:var(--ink-soft); text-align:center;}
+
+  @media (max-width:640px){
+    header.hero{padding:48px 0 32px;}
+    section{padding:40px 0;}
+    .contact-box{padding:28px 20px;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    .reveal{opacity:1; transform:none; transition:none;}
+    .btn:hover{transform:none;}
+  }
+</style>
+</head>
+<body>
+
+<nav class="topnav">
+  <div class="wrap">
+    <a href="#top" class="nav-name">Shree Nidhi K S</a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <span class="eyebrow"><span class="dot"></span>Applying for Associate Data Scientist Intern · Motorq</span>
+    <h1 class="name">Shree Nidhi K S</h1>
+    <p class="tagline">I turn messy, real-world data — adverse-event reports, marine imagery, resumes — into pipelines that ship.</p>
+    <p class="subline">M.Tech Integrated, CSE (Business Analytics) · VIT Chennai, batch of 2028 · Chennai, India</p>
+    <div class="cta-row">
+      <a class="btn primary" href="mailto:shreenidhisivan@gmail.com">Email me</a>
+      <a class="btn" href="tel:+919345301307">+91 93453 01307</a>
+      <a class="btn" href="https://linkedin.com/in/shree-nidhi-aa7a9228b" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="https://github.com/shreenidhi1010" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap reveal">
+    <div class="section-head"><span class="idx">01</span><h2>About</h2></div>
+    <p class="about-text">
+      I'm working through the M.Tech Integrated program in Computer Science &amp; Engineering (Business Analytics) at VIT Chennai, and currently interning in data science at <strong>Navitas Life Sciences</strong>. Most of what I build starts the same way — a large, inconsistent dataset that needs to become something a model or a person can actually use. That's been true whether the data was pharmacovigilance reports, marine debris imagery, or resumes. The constants across all of it: <strong>Python, careful preprocessing, and shipping something that works end-to-end</strong> rather than stopping at a notebook.
+    </p>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap reveal">
+    <div class="section-head"><span class="idx">02</span><h2>Skills</h2></div>
+    <div class="skill-group">
+      <div class="skill-label">Languages &amp; Tools</div>
+      <div class="tag-row">
+        <span class="tag accent">Python</span>
+        <span class="tag accent">SQL</span>
+        <span class="tag accent">Pandas</span>
+        <span class="tag">MySQL</span>
+        <span class="tag">R</span>
+        <span class="tag">C</span>
+        <span class="tag">C++</span>
+        <span class="tag">Git</span>
+        <span class="tag">GitHub</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-label">Domains</div>
+      <div class="tag-row">
+        <span class="tag accent">Machine Learning</span>
+        <span class="tag accent">Data Analytics</span>
+        <span class="tag accent">ETL &amp; Data Pipelines</span>
+        <span class="tag">Predictive Modeling</span>
+        <span class="tag">NLP</span>
+        <span class="tag">Computer Vision</span>
+        <span class="tag">Business Analytics</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap reveal">
+    <div class="section-head"><span class="idx">03</span><h2>Experience</h2></div>
+
+    <div class="exp-card">
+      <div class="exp-top">
+        <span class="exp-role">Data Science Intern (Onsite)</span>
+        <span class="exp-date">May 2026 – Jul 2026</span>
+      </div>
+      <div class="exp-org">Navitas Life Sciences, Chennai</div>
+      <ul class="bullets">
+        <li>Processed and cleaned Health Canada and FAERS pharmacovigilance datasets using Python and Pandas.</li>
+        <li>Filtered, merged, and standardized large-scale Adverse Drug Reaction (ADR) data for analysis.</li>
+        <li>Performed ETL, data validation, and preprocessing to prepare structured datasets for machine learning and reporting.</li>
+      </ul>
+    </div>
+
+    <div class="exp-card">
+      <div class="exp-top">
+        <span class="exp-role">Data Science &amp; AI Intern (Remote)</span>
+        <span class="exp-date">May 2025 – Jun 2025</span>
+      </div>
+      <div class="exp-org">Transen Dynamics, Chennai</div>
+      <ul class="bullets">
+        <li>Assisted in designing predictive models for real-time data analysis and automated reporting pipelines.</li>
+        <li>Supported automation of AI workflows and integration of data pipelines for process optimization.</li>
+        <li>Collaborated with senior engineers to explore ML model deployment strategies for production environments.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap reveal">
+    <div class="section-head"><span class="idx">04</span><h2>Projects</h2></div>
+
+    <!-- Project 1 -->
+    <div class="proj-card">
+      <div class="proj-kicker">Academic / Industry · Data Engineering &amp; Healthcare Analytics</div>
+      <h3 class="proj-title">Cross-Dataset Pharmacovigilance Data Integration using Python</h3>
+      <div class="pipeline">
+        <div class="pl-node"><div class="pl-label">Raw input</div><div class="pl-value">Health Canada + FAERS adverse-event datasets</div></div>
+        <div class="pl-arrow">→</div>
+        <div class="pl-node"><div class="pl-label">Process</div><div class="pl-value">Python cleaning, validation &amp; standardization</div></div>
+        <div class="pl-arrow">→</div>
+        <div class="pl-node"><div class="pl-label">Output</div><div class="pl-value">Analysis-ready ADR dataset</div></div>
+      </div>
+      <ul class="bullets">
+        <li>Integrated Health Canada and FAERS adverse event datasets through Python-based data preprocessing and transformation.</li>
+        <li>Performed data cleaning, validation, and standardization on multi-million-record pharmacovigilance datasets.</li>
+        <li>Developed an ETL pipeline to generate analysis-ready datasets for adverse drug reaction prediction and reporting.</li>
+      </ul>
+      <div class="stack-row">
+        <span class="tag">Python</span><span class="tag">Pandas</span><span class="tag">ETL</span><span class="tag">Data Validation</span>
+      </div>
+    </div>
+
+    <!-- Project 2 -->
+    <div class="proj-card">
+      <div class="proj-kicker">Personal Project · Predictive Analytics &amp; Mobile Application</div>
+      <h3 class="proj-title">AI-Driven Smart Food Redistribution &amp; Geo-Optimized Waste Management</h3>
+      <div class="pipeline">
+        <div class="pl-node"><div class="pl-label">Raw input</div><div class="pl-value">Event &amp; restaurant surplus-food data</div></div>
+        <div class="pl-arrow">→</div>
+        <div class="pl-node"><div class="pl-label">Process</div><div class="pl-value">Predictive modeling + geolocation routing</div></div>
+        <div class="pl-arrow">→</div>
+        <div class="pl-node"><div class="pl-label">Output</div><div class="pl-value">Optimized NGO redistribution</div></div>
+      </div>
+      <ul class="bullets">
+        <li>Built a predictive analytics platform to forecast surplus food and optimize NGO-based redistribution, reducing wastage from events and restaurants.</li>
+        <li>Owned the project end-to-end, integrating real-time geolocation tracking and route optimization to improve delivery efficiency.</li>
+      </ul>
+      <div class="stack-row">
+        <span class="tag">Python</span><span class="tag">Predictive Analytics</span><span class="tag">Geolocation</span>
+      </div>
+    </div>
+
+    <!-- Project 3 -->
+    <div class="proj-card">
+      <div class="proj-kicker">Academic Project · Computer Vision &amp; Deep Learning</div>
+      <h3 class="proj-title">Semi-Supervised Underwater Debris Detection &amp; Marine Waste Classification</h3>
+      <div class="pipeline">
+        <div class="pl-node"><div class="pl-label">Raw input</div><div class="pl-value">Limited labeled underwater imagery</div></div>
+        <div class="pl-arrow">→</div>
+        <div class="pl-node"><div class="pl-label">Process</div><div class="pl-value">Semi-supervised CV model + augmentation</div></div>
+        <div class="pl-arrow">→</div>
+        <div class="pl-node"><div class="pl-label">Output</div><div class="pl-value">Marine debris classification</div></div>
+      </div>
+      <ul class="bullets">
+        <li>Trained semi-supervised computer vision models on limited labeled marine datasets, testing preprocessing and augmentation strategies to improve classification accuracy.</li>
+        <li>Reduced dependency on manual annotation while improving scalability for marine pollution monitoring.</li>
+      </ul>
+      <div class="stack-row">
+        <span class="tag">Python</span><span class="tag">Computer Vision</span><span class="tag">Deep Learning</span>
+      </div>
+    </div>
+
+    <!-- Project 4 -->
+    <div class="proj-card">
+      <div class="proj-kicker">Intern Project · NLP &amp; Machine Learning</div>
+      <h3 class="proj-title">Intelligent NLP-Based Resume Screening &amp; Automated Job Role Classification</h3>
+      <div class="pipeline">
+        <div class="pl-node"><div class="pl-label">Raw input</div><div class="pl-value">Unstructured resumes</div></div>
+        <div class="pl-arrow">→</div>
+        <div class="pl-node"><div class="pl-label">Process</div><div class="pl-value">NLP: tokenization, vectorization, feature extraction</div></div>
+        <div class="pl-arrow">→</div>
+        <div class="pl-node"><div class="pl-label">Output</div><div class="pl-value">Job-role classification + GUI tool</div></div>
+      </div>
+      <ul class="bullets">
+        <li>Designed an ML-driven classification framework using NLP techniques to auto-categorize resumes by skill and job domain.</li>
+        <li>Built and iterated on a GUI-based recruitment tool end-to-end, reducing manual HR screening effort.</li>
+      </ul>
+      <div class="stack-row">
+        <span class="tag">Python</span><span class="tag">NLP</span><span class="tag">Machine Learning</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap reveal">
+    <div class="section-head"><span class="idx">05</span><h2>Education</h2></div>
+
+    <div class="edu-card">
+      <div class="edu-top">
+        <span class="edu-degree">M.Tech Integrated, Computer Science &amp; Engineering (Business Analytics)</span>
+        <span class="edu-date">2023 – 2028</span>
+      </div>
+      <div class="edu-org">Vellore Institute of Technology, Chennai</div>
+      <div class="edu-note">Current CGPA: 8.62 — strong foundation in Computer Science, Business Analytics, AI, and Machine Learning.</div>
+    </div>
+
+    <div class="edu-card">
+      <div class="edu-top">
+        <span class="edu-degree">Higher Secondary Certificate (HSC)</span>
+        <span class="edu-date">2017 – 2023</span>
+      </div>
+      <div class="edu-org">Velammal Bodhi Campus, Theni</div>
+      <div class="edu-note">Graduated with distinction; recognized by faculty for academic performance and leadership.</div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap reveal">
+    <div class="contact-box">
+      <h2>Let's talk</h2>
+      <p>I'm looking for the Associate Data Scientist Intern role at Motorq — happy to walk through any of the projects above in more depth, or dig into a sample of your connected-vehicle data as a working interview.</p>
+      <div class="contact-links">
+        <a href="mailto:shreenidhisivan@gmail.com">shreenidhisivan@gmail.com</a>
+        <a href="tel:+919345301307">+91 93453 01307</a>
+        <a href="https://linkedin.com/in/shree-nidhi-aa7a9228b" target="_blank" rel="noopener">linkedin.com/in/shree-nidhi</a>
+        <a href="https://github.com/shreenidhi1010" target="_blank" rel="noopener">github.com/shreenidhi1010</a>
+      </div>
+    </div>
+    <div class="footnote">Chennai, India · Built by Shree Nidhi K S</div>
+  </div>
+</footer>
+
+<script>
+  // Scroll-reveal for sections
+  var els = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    els.forEach(function(el){ io.observe(el); });
+  } else {
+    els.forEach(function(el){ el.classList.add('in'); });
+  }
+</script>
+
+</body>
+</html>
